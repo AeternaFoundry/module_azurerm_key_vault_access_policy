@@ -11,6 +11,11 @@ Optional:
     - key_permissions
     - secret_permissions
     - storage_permissions
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -22,6 +27,12 @@ EOT
     key_permissions         = optional(list(string))
     secret_permissions      = optional(list(string))
     storage_permissions     = optional(list(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
